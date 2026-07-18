@@ -1,0 +1,2002 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechMod Store | Gaming & Modding</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a24;
+            --bg-hover: #252532;
+            --accent: #00f0ff;
+            --accent-secondary: #ff00a0;
+            --accent-gradient: linear-gradient(135deg, #00f0ff 0%, #ff00a0 100%);
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b8;
+            --text-muted: #606070;
+            --border: #2a2a3a;
+            --success: #00ff88;
+            --warning: #ffcc00;
+            --danger: #ff3366;
+            --shadow-card: 0 8px 32px rgba(0,0,0,0.4);
+            --shadow-glow: 0 0 20px rgba(0, 240, 255, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 15, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 0 2rem;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .search-box { position: relative; }
+
+        .search-box input {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            padding: 0.6rem 1rem 0.6rem 2.5rem;
+            color: var(--text-primary);
+            width: 200px;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent);
+            width: 280px;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .search-box::before {
+            content: '🔍';
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.9rem;
+        }
+
+        .cart-btn {
+            position: relative;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .cart-btn:hover { transform: scale(1.1); }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--accent-secondary);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .hero {
+            margin-top: 70px;
+            height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(0, 240, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 50%, rgba(255, 0, 160, 0.1) 0%, transparent 50%);
+        }
+
+        .hero-grid {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background-image: 
+                linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-50px, -50px); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 40px rgba(0, 240, 255, 0.3);
+        }
+
+        .hero h1 span {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: var(--bg-primary);
+            box-shadow: 0 4px 20px rgba(0, 240, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 240, 255, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .section-line {
+            width: 60px;
+            height: 3px;
+            background: var(--accent-gradient);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .category-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-gradient);
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 0;
+        }
+
+        .category-card:hover::before { opacity: 0.05; }
+
+        .category-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .category-icon { font-size: 3rem; margin-bottom: 1rem; position: relative; z-index: 1; }
+
+        .category-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .category-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            background: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(to top, var(--bg-card), transparent);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--accent-secondary);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        .product-badge.new { background: var(--success); }
+        .product-badge.sale { background: var(--warning); color: var(--bg-primary); }
+
+        .product-info { padding: 1.5rem; }
+
+        .product-category {
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .product-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .product-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+
+        .price-current {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .price-old {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .btn-add {
+            background: var(--bg-hover);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .btn-add:hover {
+            background: var(--accent);
+            color: var(--bg-primary);
+            border-color: var(--accent);
+        }
+
+        .btn-add.added {
+            background: var(--success);
+            border-color: var(--success);
+            color: var(--bg-primary);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .feature-icon { font-size: 2.5rem; flex-shrink: 0; }
+
+        .feature-content h3 { margin-bottom: 0.5rem; font-size: 1.2rem; }
+
+        .feature-content p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .cart-overlay.active { opacity: 1; visibility: visible; }
+
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 450px;
+            max-width: 90vw;
+            height: 100%;
+            background: var(--bg-secondary);
+            border-left: 1px solid var(--border);
+            z-index: 2001;
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.active { right: 0; }
+
+        .cart-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .cart-header h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+        }
+
+        .cart-close {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .cart-close:hover { color: var(--danger); }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem 2rem;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-secondary);
+        }
+
+        .cart-empty-icon { font-size: 4rem; margin-bottom: 1rem; opacity: 0.5; }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .cart-item-image {
+            width: 70px;
+            height: 70px;
+            background: var(--bg-card);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .cart-item-info { flex: 1; }
+
+        .cart-item-name { font-weight: 600; margin-bottom: 0.3rem; font-size: 0.95rem; }
+
+        .cart-item-price { color: var(--accent); font-weight: 700; font-size: 1.1rem; }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .qty-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        .qty-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+        .cart-item-qty { font-weight: 600; min-width: 20px; text-align: center; }
+
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1.2rem;
+            margin-left: auto;
+            transition: color 0.3s;
+        }
+
+        .cart-item-remove:hover { color: var(--danger); }
+
+        .cart-footer {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid var(--border);
+            background: var(--bg-card);
+        }
+
+        .cart-subtotal {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .cart-total span:last-child { color: var(--accent); }
+
+        .btn-checkout {
+            width: 100%;
+            padding: 1rem;
+            background: var(--accent-gradient);
+            border: none;
+            border-radius: 10px;
+            color: var(--bg-primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .btn-checkout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 240, 255, 0.4);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            padding: 2rem;
+        }
+
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+
+        .modal-content {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            position: relative;
+            animation: modalIn 0.4s ease;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            z-index: 10;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover { background: var(--danger); border-color: var(--danger); }
+
+        .modal-image {
+            background: var(--bg-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            min-height: 400px;
+            border-radius: 20px 0 0 20px;
+        }
+
+        .modal-info {
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-category {
+            color: var(--accent);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .modal-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-desc {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            flex: 1;
+        }
+
+        .modal-specs {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .modal-specs h4 { margin-bottom: 1rem; font-size: 1rem; }
+
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        .spec-row:last-child { border-bottom: none; }
+
+        .spec-row span:first-child { color: var(--text-secondary); }
+
+        .spec-row span:last-child { font-weight: 600; }
+
+        .modal-actions { display: flex; gap: 1rem; }
+
+        .modal-actions .btn { flex: 1; justify-content: center; }
+
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            padding: 4rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand .logo { margin-bottom: 1rem; display: inline-block; }
+
+        .footer-brand p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links { display: flex; gap: 1rem; }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .social-links a:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .footer-col h4 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .footer-col ul { list-style: none; }
+
+        .footer-col ul li { margin-bottom: 0.8rem; }
+
+        .footer-col ul li a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover { color: var(--accent); }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .toast-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 5000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .toast {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            border-radius: 10px;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: var(--shadow-card);
+            animation: toastIn 0.4s ease, toastOut 0.4s ease 2.6s forwards;
+            min-width: 300px;
+        }
+
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes toastOut {
+            from { opacity: 1; transform: translateX(0); }
+            to { opacity: 0; transform: translateX(100px); }
+        }
+
+        .toast-icon { font-size: 1.5rem; }
+
+        .toast-content h4 { font-size: 0.95rem; margin-bottom: 0.2rem; }
+
+        .toast-content p { font-size: 0.85rem; color: var(--text-secondary); }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .about-hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            border: 1px solid var(--border);
+        }
+
+        .about-hero h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-hero p {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .team-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .team-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .team-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin: 0 auto 1rem;
+        }
+
+        .team-card h3 { margin-bottom: 0.3rem; }
+
+        .team-card .role {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .team-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .contact-item-info h4 { margin-bottom: 0.2rem; }
+
+        .contact-item-info p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .contact-form {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+        }
+
+        .form-group { margin-bottom: 1.5rem; }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.8rem 1rem;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--accent);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .form-group textarea { min-height: 120px; resize: vertical; }
+
+        .checkout-form { padding: 2rem; }
+
+        .checkout-form h3 {
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 1.5rem;
+        }
+
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .checkout-summary {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .checkout-summary h4 { margin-bottom: 1rem; font-size: 1rem; }
+
+        .checkout-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .checkout-total {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 1rem;
+            margin-top: 1rem;
+            border-top: 1px solid var(--border);
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .checkout-total span:last-child { color: var(--accent); }
+
+        @media (max-width: 1024px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .modal-content { grid-template-columns: 1fr; }
+            .modal-image {
+                min-height: 250px;
+                border-radius: 20px 20px 0 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .search-box input { width: 150px; }
+            .hero h1 { font-size: 2.5rem; }
+            .section { padding: 3rem 1rem; }
+            .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .cart-sidebar { width: 100%; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .checkout-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="showPage('home')">TECHMOD</div>
+            <ul class="nav-links">
+                <li><a href="#" class="active" data-page="home" onclick="showPage('home'); return false;">Inicio</a></li>
+                <li><a href="#" data-page="products" onclick="showPage('products'); return false;">Productos</a></li>
+                <li><a href="#" data-page="about" onclick="showPage('about'); return false;">Nosotros</a></li>
+                <li><a href="#" data-page="contact" onclick="showPage('contact'); return false;">Contacto</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="search-box">
+                    <input type="text" placeholder="Buscar productos..." id="searchInput" oninput="searchProducts(this.value)">
+                </div>
+                <button class="cart-btn" onclick="toggleCart()">
+                    🛒
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="home" class="page active">
+        <section class="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-grid"></div>
+            <div class="hero-content">
+                <div class="hero-badge">Nueva Colección 2026</div>
+                <h1>Elevá tu Setup al <span>Siguiente Nivel</span></h1>
+                <p>Audífonos gaming de élite, teclados mecánicos custom y periféricos premium para los verdaderos entusiastas. Calidad profesional, estilo único.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-primary" onclick="showPage('products'); return false;">🚀 Ver Productos</a>
+                    <a href="#" class="btn btn-secondary" onclick="showPage('about'); return false;">📖 Conocer Más</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <h2>Categorías</h2>
+                <div class="section-line"></div>
+                <p>Explorá nuestros productos por categoría</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card" onclick="filterCategory('audio')">
+                    <div class="category-icon">🎧</div>
+                    <h3>Audio Gaming</h3>
+                    <p>Audífonos, headsets, IEMs y DACs para gamers y audiófilos</p>
+                </div>
+                <div class="category-card" onclick="filterCategory('teclados')">
+                    <div class="category-icon">⌨️</div>
+                    <h3>Teclados Custom</h3>
+                    <p>Teclados mecánicos, switches, keycaps y kits de modding</p>
+                </div>
+                <div class="category-card" onclick="filterCategory('mouse')">
+                    <div class="category-icon">🖱️</div>
+                    <h3>Mouse & Mousepads</h3>
+                    <p>Mouses ergonómicos, mousepads premium y accesorios</p>
+                </div>
+                <div class="category-card" onclick="filterCategory('cables')">
+                    <div class="category-icon">🔌</div>
+                    <h3>Cables & Accesorios</h3>
+                    <p>Cables personalizados, wrist rests y mods estéticos</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" style="background: var(--bg-secondary); border-radius: 20px; margin: 2rem auto;">
+            <div class="section-header">
+                <h2>Productos Destacados</h2>
+                <div class="section-line"></div>
+                <p>Los más vendidos de nuestra tienda</p>
+            </div>
+            <div class="products-grid" id="featuredProducts"></div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <h2>¿Por qué TechMod?</h2>
+                <div class="section-line"></div>
+                <p>La mejor experiencia de compra para entusiastas</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-content">
+                        <h3>Envío Express</h3>
+                        <p>Entrega en 24-48 horas a todo el país. Seguimiento en tiempo real de tu pedido.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <div class="feature-content">
+                        <h3>Garantía Extendida</h3>
+                        <p>2 años de garantía en todos los productos. Devolución gratuita en 30 días.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔧</div>
+                    <div class="feature-content">
+                        <h3>Soporte Técnico</h3>
+                        <p>Asesoría personalizada para elegir el mejor setup según tus necesidades.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💎</div>
+                    <div class="feature-content">
+                        <h3>Productos Premium</h3>
+                        <p>Solo trabajamos con marcas reconocidas y productos de alta calidad.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="products" class="page">
+        <div style="margin-top: 90px;"></div>
+        <section class="section">
+            <div class="section-header">
+                <h2>Todos los Productos</h2>
+                <div class="section-line"></div>
+                <p id="productsSubtitle">Descubrí nuestra colección completa</p>
+            </div>
+            <div class="products-grid" id="allProducts"></div>
+        </section>
+    </div>
+
+    <div id="about" class="page">
+        <div style="margin-top: 90px;"></div>
+        <section class="section">
+            <div class="about-hero">
+                <h2>Sobre TechMod Store</h2>
+                <p>Somos una tienda especializada en productos electrónicos de alta gama para gamers, streamers y entusiastas de PC. Nacimos de la pasión por el hardware y el modding, con la misión de llevar los mejores productos a Latinoamérica.</p>
+            </div>
+            <div class="section-header">
+                <h2>Nuestro Equipo</h2>
+                <div class="section-line"></div>
+                <p>Apasionados por la tecnología</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar">👨‍💻</div>
+                    <h3>Andrés Martínez</h3>
+                    <div class="role">Fundador & CEO</div>
+                    <p>Entusiasta de hardware con 10 años de experiencia en el mundo del modding y periféricos gaming.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">👩‍💼</div>
+                    <h3>Camila Rojas</h3>
+                    <div class="role">Directora de Producto</div>
+                    <p>Experta en audio y periféricos. Curadora de nuestro catálogo y relaciones con proveedores.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">👨‍🔧</div>
+                    <h3>Diego Herrera</h3>
+                    <div class="role">Soporte Técnico</div>
+                    <p>Especialista en configuraciones custom y asesoramiento personalizado para setups.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">👩‍🎨</div>
+                    <h3>Valentina Soto</h3>
+                    <div class="role">Diseñadora UX</div>
+                    <p>Encargada de la experiencia de usuario y el diseño visual de nuestra plataforma.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="contact" class="page">
+        <div style="margin-top: 90px;"></div>
+        <section class="section">
+            <div class="section-header">
+                <h2>Contacto</h2>
+                <div class="section-line"></div>
+                <p>Estamos para ayudarte</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>¿Necesitás ayuda?</h3>
+                    <p>Nuestro equipo está disponible para responder tus consultas, asesorarte en tu compra o resolver cualquier problema con tu pedido.</p>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📍</div>
+                        <div class="contact-item-info">
+                            <h4>Dirección</h4>
+                            <p>Calle 123 #45-67, Bogotá, Colombia</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📞</div>
+                        <div class="contact-item-info">
+                            <h4>Teléfono</h4>
+                            <p>+57 314 485 2925</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">✉️</div>
+                        <div class="contact-item-info">
+                            <h4>Email</h4>
+                            <p>hola@techmod.store</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">🕐</div>
+                        <div class="contact-item-info">
+                            <h4>Horario</h4>
+                            <p>Lun - Vie: 9:00 AM - 6:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form onsubmit="handleContact(event)">
+                        <div class="form-group">
+                            <label>Nombre completo</label>
+                            <input type="text" required placeholder="Tu nombre">
+                        </div>
+                        <div class="checkout-grid">
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" required placeholder="tu@email.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Teléfono</label>
+                                <input type="tel" placeholder="+57 300 000 0000">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Asunto</label>
+                            <select required>
+                                <option value="">Seleccionar...</option>
+                                <option value="ventas">Consulta de ventas</option>
+                                <option value="soporte">Soporte técnico</option>
+                                <option value="garantia">Garantía</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Mensaje</label>
+                            <textarea required placeholder="¿En qué podemos ayudarte?"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">📤 Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo">TECHMOD</div>
+                <p>Tu tienda especializada en periféricos gaming, audio de alta fidelidad y modding. Calidad premium para setups de élite.</p>
+                <div class="social-links">
+                    <a href="#">📘</a>
+                    <a href="#">📸</a>
+                    <a href="#">🐦</a>
+                    <a href="#">💬</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Categorías</h4>
+                <ul>
+                    <li><a href="#" onclick="filterCategory('audio'); return false;">Audio Gaming</a></li>
+                    <li><a href="#" onclick="filterCategory('teclados'); return false;">Teclados Custom</a></li>
+                    <li><a href="#" onclick="filterCategory('mouse'); return false;">Mouse & Pads</a></li>
+                    <li><a href="#" onclick="filterCategory('cables'); return false;">Accesorios</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Soporte</h4>
+                <ul>
+                    <li><a href="#" onclick="showPage('contact'); return false;">Contacto</a></li>
+                    <li><a href="#">Preguntas Frecuentes</a></li>
+                    <li><a href="#">Envíos</a></li>
+                    <li><a href="#">Devoluciones</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Términos de Uso</a></li>
+                    <li><a href="#">Privacidad</a></li>
+                    <li><a href="#">Garantía</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 TechMod Store. Todos los derechos reservados. Hecho con 💜 para la comunidad gaming.</p>
+        </div>
+    </footer>
+
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>🛒 Tu Carrito</h3>
+            <button class="cart-close" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">
+                <div class="cart-empty-icon">🛒</div>
+                <p>Tu carrito está vacío</p>
+                <p style="font-size: 0.9rem; margin-top: 0.5rem;">Agregá productos para comenzar</p>
+            </div>
+        </div>
+        <div class="cart-footer" id="cartFooter" style="display: none;">
+            <div class="cart-subtotal">
+                <span>Subtotal</span>
+                <span id="cartSubtotal">$0</span>
+            </div>
+            <div class="cart-subtotal">
+                <span>Envío</span>
+                <span style="color: var(--success);">Gratis</span>
+            </div>
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cartTotal">$0</span>
+            </div>
+            <button class="btn-checkout" onclick="openCheckout()">💳 Finalizar Compra</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="productModal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeProductModal()">✕</button>
+            <div class="modal-image" id="modalImage">🎧</div>
+            <div class="modal-info">
+                <div class="modal-category" id="modalCategory">AUDIO GAMING</div>
+                <h2 class="modal-title" id="modalTitle">Producto</h2>
+                <div class="modal-price" id="modalPrice">$0</div>
+                <p class="modal-desc" id="modalDesc">Descripción del producto...</p>
+                <div class="modal-specs">
+                    <h4>📋 Especificaciones</h4>
+                    <div id="modalSpecs"></div>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-primary" id="modalAddBtn" onclick="addToCartFromModal()">🛒 Agregar al Carrito</button>
+                    <button class="btn btn-secondary" onclick="closeProductModal()">✕ Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="checkoutModal" onclick="closeCheckout(event)">
+        <div class="modal-content" style="max-width: 600px; display: block;" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeCheckoutModal()">✕</button>
+            <div class="checkout-form">
+                <h3>💳 Finalizar Compra</h3>
+                <form onsubmit="processCheckout(event)">
+                    <div class="checkout-grid">
+                        <div class="form-group">
+                            <label>Nombre</label>
+                            <input type="text" required placeholder="Nombre">
+                        </div>
+                        <div class="form-group">
+                            <label>Apellido</label>
+                            <input type="text" required placeholder="Apellido">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" required placeholder="tu@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Dirección</label>
+                        <input type="text" required placeholder="Calle, número, apto">
+                    </div>
+                    <div class="checkout-grid">
+                        <div class="form-group">
+                            <label>Ciudad</label>
+                            <input type="text" required placeholder="Ciudad">
+                        </div>
+                        <div class="form-group">
+                            <label>Teléfono</label>
+                            <input type="tel" required placeholder="+57 300 000 0000">
+                        </div>
+                    </div>
+                    <div class="checkout-summary">
+                        <h4>📦 Resumen del Pedido</h4>
+                        <div id="checkoutItems"></div>
+                        <div class="checkout-total">
+                            <span>Total</span>
+                            <span id="checkoutTotal">$0</span>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">✅ Confirmar Pedido</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        const products = [
+            {
+                id: 1,
+                name: "HyperX Cloud Alpha S",
+                category: "audio",
+                categoryLabel: "Audio Gaming",
+                price: 459000,
+                oldPrice: 520000,
+                badge: "sale",
+                badgeText: "-12%",
+                emoji: "🎧",
+                description: "Audífonos gaming con sonido envolvente 7.1, drivers de doble cámara y control de audio avanzado.",
+                specs: {"Driver": "50mm neodimio", "Frecuencia": "13Hz - 27kHz", "Impedancia": "65Ω", "Peso": "310g", "Conexión": "USB / 3.5mm"}
+            },
+            {
+                id: 2,
+                name: "Glorious GMMK Pro",
+                category: "teclados",
+                categoryLabel: "Teclado Custom",
+                price: 750000,
+                oldPrice: null,
+                badge: null,
+                badgeText: null,
+                emoji: "⌨️",
+                description: "Teclado 75% con knob rotary, case de aluminio CNC y soporte para switches 3/5 pines. El favorito de la comunidad modding.",
+                specs: {"Layout": "75% (82 teclas)", "Case": "Aluminio CNC", "Plate": "Polycarbonate", "Stabilizadores": "Glorious GOAT", "Software": "Glorious Core"}
+            },
+            {
+                id: 3,
+                name: "Logitech G Pro X Superlight",
+                category: "mouse",
+                categoryLabel: "Mouse Gaming",
+                price: 520000,
+                oldPrice: 580000,
+                badge: "sale",
+                badgeText: "-10%",
+                emoji: "🖱️",
+                description: "Mouse ultraligero de 63g con sensor HERO 25K, switches Omron y conectividad LIGHTSPEED inalámbrica.",
+                specs: {"Sensor": "HERO 25K", "DPI": "25,600", "Peso": "63g", "Batería": "70h", "Conexión": "Wireless / USB"}
+            },
+            {
+                id: 4,
+                name: "Drop + Sennheiser PC38X",
+                category: "audio",
+                categoryLabel: "Audio Gaming",
+                price: 620000,
+                oldPrice: null,
+                badge: "new",
+                badgeText: "Nuevo",
+                emoji: "🎧",
+                description: "Colaboración entre Drop y Sennheiser. Sonido audiophile con micrófono de broadcast quality.",
+                specs: {"Driver": "Sennheiser 38mm", "Frecuencia": "10Hz - 30kHz", "Impedancia": "28Ω", "Peso": "253g", "Micrófono": "Unidireccional"}
+            },
+            {
+                id: 5,
+                name: "Keychron Q1 Pro",
+                category: "teclados",
+                categoryLabel: "Teclado Custom",
+                price: 680000,
+                oldPrice: null,
+                badge: null,
+                badgeText: null,
+                emoji: "⌨️",
+                description: "Teclado 75% QMK/VIA wireless con case de aluminio, foam interno y sonido premium out-of-the-box.",
+                specs: {"Layout": "75% (82 teclas)", "Case": "Aluminio 6063", "Conectividad": "Bluetooth 5.1 / USB-C", "Batería": "4000mAh", "Software": "QMK / VIA"}
+            },
+            {
+                id: 6,
+                name: "Razer BlackShark V2 Pro",
+                category: "audio",
+                categoryLabel: "Audio Gaming",
+                price: 580000,
+                oldPrice: 650000,
+                badge: "sale",
+                badgeText: "-11%",
+                emoji: "🎧",
+                description: "Headset wireless con drivers TriForce Titanium de 50mm y micrófono Razer HyperClear. Sonido esports profesional.",
+                specs: {"Driver": "50mm TriForce", "Frecuencia": "12Hz - 28kHz", "Conexión": "Wireless 2.4GHz / 3.5mm", "Batería": "24h", "Peso": "320g"}
+            },
+            {
+                id: 7,
+                name: "Akko CS Matcha Green",
+                category: "teclados",
+                categoryLabel: "Switches",
+                price: 85000,
+                oldPrice: null,
+                badge: null,
+                badgeText: null,
+                emoji: "🍵",
+                description: "Pack de 45 switches lineales con actuación suave, sonido thocky y color matcha green único.",
+                specs: {"Tipo": "Lineal", "Actuación": "43g", "Fondo": "50g", "Travel": "4.0mm", "Pre-travel": "1.9mm"}
+            },
+            {
+                id: 8,
+                name: "Artisan Hayate Otsu",
+                category: "mouse",
+                categoryLabel: "Mousepad",
+                price: 280000,
+                oldPrice: null,
+                badge: "new",
+                badgeText: "Nuevo",
+                emoji: "🎯",
+                description: "Mousepad premium japonés con superficie híbrida, base de espuma especial y bordes cosidos. El estándar de la escena competitiva.",
+                specs: {"Tamaño": "490x420mm", "Grosor": "4mm", "Superficie": "Híbrida", "Base": "Espuma especial", "Origen": "Japón"}
+            },
+            {
+                id: 9,
+                name: "Custom Coiled Cable",
+                category: "cables",
+                categoryLabel: "Cables",
+                price: 120000,
+                oldPrice: null,
+                badge: null,
+                badgeText: null,
+                emoji: "🔌",
+                description: "Cable USB-C coiled personalizado con techflex, paracord y conector aviador GX16. Varios colores disponibles.",
+                specs: {"Conector": "USB-C / USB-A", "Largo": "1.5m total", "Coil": "15cm", "Material": "Techflex + Paracord", "Conector Aviador": "GX16"}
+            },
+            {
+                id: 10,
+                name: "Fiio K3 DAC/AMP",
+                category: "audio",
+                categoryLabel: "Audio Pro",
+                price: 390000,
+                oldPrice: 450000,
+                badge: "sale",
+                badgeText: "-13%",
+                emoji: "🔊",
+                description: "DAC/Amplificador de escritorio con chip AKM, salida balanceada 2.5mm y soporte PCM 384kHz / DSD256.",
+                specs: {"Chip DAC": "AK4452", "SNR": "113dB", "Salida": "3.5mm / 2.5mm balanceado", "USB": "Type-C", "Impedancia": "16-150Ω"}
+            },
+            {
+                id: 11,
+                name: "G-Wolves Hati S+",
+                category: "mouse",
+                categoryLabel: "Mouse Gaming",
+                price: 340000,
+                oldPrice: null,
+                badge: null,
+                badgeText: null,
+                emoji: "🖱️",
+                description: "Mouse ultraligero de 49g con sensor PixArt 3370, cable paracord y patines 100% PTFE. Diseño ambidiestro.",
+                specs: {"Sensor": "PixArt PAW3370", "DPI": "19,000", "Peso": "49g", "Cable": "Paracord", "Patines": "PTFE puro"}
+            },
+            {
+                id: 12,
+                name: "Keycap Set GMK Clone",
+                category: "teclados",
+                categoryLabel: "Keycaps",
+                price: 180000,
+                oldPrice: null,
+                badge: null,
+                badgeText: null,
+                emoji: "🎨",
+                description: "Set de keycaps PBT dye-sub con perfil Cherry. 139 teclas, compatible con la mayoría de layouts.",
+                specs: {"Material": "PBT", "Perfil": "Cherry", "Teclas": "139", "Tecnología": "Dye-sub", "Grosor": "1.5mm"}
+            }
+        ];
+
+        let cart = [];
+        let currentModalProduct = null;
+
+        function formatPrice(price) {
+            return '$' + price.toLocaleString('es-CO');
+        }
+
+        function createProductCard(product) {
+            const oldPriceHtml = product.oldPrice 
+                ? `<span class="price-old">${formatPrice(product.oldPrice)}</span>` 
+                : '';
+            const badgeHtml = product.badge 
+                ? `<div class="product-badge ${product.badge}">${product.badgeText}</div>` 
+                : '';
+            
+            return `
+                <div class="product-card" onclick="openProductModal(${product.id})">
+                    <div class="product-image">
+                        ${badgeHtml}
+                        <span style="z-index: 2; position: relative;">${product.emoji}</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">${product.categoryLabel}</div>
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-desc">${product.description.substring(0, 80)}...</p>
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="price-current">${formatPrice(product.price)}</span>
+                                ${oldPriceHtml}
+                            </div>
+                            <button class="btn-add" onclick="event.stopPropagation(); addToCart(${product.id})">
+                                🛒
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderProducts() {
+            const featured = products.slice(0, 6);
+            document.getElementById('featuredProducts').innerHTML = featured.map(createProductCard).join('');
+            document.getElementById('allProducts').innerHTML = products.map(createProductCard).join('');
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            document.querySelectorAll('.nav-links a').forEach(a => {
+                a.classList.toggle('active', a.dataset.page === pageId);
+            });
+            
+            window.scrollTo(0, 0);
+        }
+
+        function filterCategory(category) {
+            showPage('products');
+            const filtered = products.filter(p => p.category === category);
+            document.getElementById('allProducts').innerHTML = filtered.map(createProductCard).join('');
+            
+            const names = {
+                'audio': 'Audio Gaming',
+                'teclados': 'Teclados Custom',
+                'mouse': 'Mouse & Mousepads',
+                'cables': 'Cables & Accesorios'
+            };
+            document.getElementById('productsSubtitle').textContent = `Mostrando: ${names[category] || category}`;
+        }
+
+        function searchProducts(query) {
+            if (!query) {
+                document.getElementById('allProducts').innerHTML = products.map(createProductCard).join('');
+                document.getElementById('productsSubtitle').textContent = 'Descubrí nuestra colección completa';
+                return;
+            }
+            const filtered = products.filter(p => 
+                p.name.toLowerCase().includes(query.toLowerCase()) ||
+                p.description.toLowerCase().includes(query.toLowerCase()) ||
+                p.categoryLabel.toLowerCase().includes(query.toLowerCase())
+            );
+            document.getElementById('allProducts').innerHTML = filtered.map(createProductCard).join('');
+            document.getElementById('productsSubtitle').textContent = `Resultados de búsqueda: "${query}"`;
+            if (!document.getElementById('products').classList.contains('active')) {
+                showPage('products');
+            }
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existing = cart.find(item => item.id === productId);
+            
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            
+            updateCart();
+            showToast('✅', 'Producto agregado', `${product.name} se agregó al carrito`);
+        }
+
+        function addToCartFromModal() {
+            if (currentModalProduct) {
+                addToCart(currentModalProduct.id);
+                closeProductModal();
+            }
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+
+        function updateQty(productId, delta) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.qty += delta;
+                if (item.qty <= 0) removeFromCart(productId);
+                else updateCart();
+            }
+        }
+
+        function updateCart() {
+            const count = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cartCount').textContent = count;
+            
+            const cartItems = document.getElementById('cartItems');
+            const cartFooter = document.getElementById('cartFooter');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="cart-empty">
+                        <div class="cart-empty-icon">🛒</div>
+                        <p>Tu carrito está vacío</p>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Agregá productos para comenzar</p>
+                    </div>
+                `;
+                cartFooter.style.display = 'none';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div class="cart-item-image">${item.emoji}</div>
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">${formatPrice(item.price * item.qty)}</div>
+                            <div class="cart-item-actions">
+                                <button class="qty-btn" onclick="updateQty(${item.id}, -1)">−</button>
+                                <span class="cart-item-qty">${item.qty}</span>
+                                <button class="qty-btn" onclick="updateQty(${item.id}, 1)">+</button>
+                                <button class="cart-item-remove" onclick="removeFromCart(${item.id})">🗑️</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                cartFooter.style.display = 'block';
+            }
+            
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            document.getElementById('cartSubtotal').textContent = formatPrice(subtotal);
+            document.getElementById('cartTotal').textContent = formatPrice(subtotal);
+        }
+
+        function toggleCart() {
+            document.getElementById('cartOverlay').classList.toggle('active');
+            document.getElementById('cartSidebar').classList.toggle('active');
+        }
+
+        function openProductModal(productId) {
+            const product = products.find(p => p.id === productId);
+            currentModalProduct = product;
+            
+            document.getElementById('modalImage').textContent = product.emoji;
+            document.getElementById('modalCategory').textContent = product.categoryLabel;
+            document.getElementById('modalTitle').textContent = product.name;
+            document.getElementById('modalPrice').textContent = formatPrice(product.price);
+            document.getElementById('modalDesc').textContent = product.description;
+            
+            const specsHtml = Object.entries(product.specs).map(([key, value]) => `
+                <div class="spec-row">
+                    <span>${key}</span>
+                    <span>${value}</span>
+                </div>
+            `).join('');
+            document.getElementById('modalSpecs').innerHTML = specsHtml;
+            
+            document.getElementById('productModal').classList.add('active');
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.remove('active');
+            currentModalProduct = null;
+        }
+
+        function closeModal(event) {
+            if (event.target === event.currentTarget) closeProductModal();
+        }
+
+        function openCheckout() {
+            toggleCart();
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            
+            document.getElementById('checkoutItems').innerHTML = cart.map(item => `
+                <div class="checkout-item">
+                    <span>${item.qty}x ${item.name}</span>
+                    <span>${formatPrice(item.price * item.qty)}</span>
+                </div>
+            `).join('');
+            
+            document.getElementById('checkoutTotal').textContent = formatPrice(subtotal);
+            document.getElementById('checkoutModal').classList.add('active');
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkoutModal').classList.remove('active');
+        }
+
+        function closeCheckout(event) {
+            if (event.target === event.currentTarget) closeCheckoutModal();
+        }
+
+        function processCheckout(event) {
+            event.preventDefault();
+            closeCheckoutModal();
+            cart = [];
+            updateCart();enviaremos un email con los detalles.');
+        }
+
+        function showToast(icon, title, message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `
+                <div class="toast-icon">${icon}</div>
+                <div class="toast-content">
+                    <h4>${title}</h4>
+                    <p>${message}</p>
+                </div>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function handleContact(event) {
+            event.preventDefault();
+            showToast('📨', 'Mensaje enviado', 'Gracias por contactarnos. Te responderemos pronto.');
+            event.target.reset();
+        }
+
+        // Initialize
+        renderProducts();
+    </script>
+</body>
+</html>
